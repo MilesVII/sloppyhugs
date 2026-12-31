@@ -37,9 +37,16 @@ You need a domain or subdomain pointing at the server, because tokens must trave
 none, `203-0-113-7.sslip.io` resolves to `203.0.113.7`, so use your own address in that form.
 
 ```
+sudo git clone https://github.com/MilesVII/sloppyhugs /opt/sloppyhugs
+cd /opt/sloppyhugs
 sudo deploy/install.sh https://hugs.example.com
 sudo hugs-set-password
 ```
+
+A checkout in `/opt/sloppyhugs` runs in place. From any other folder, the code is copied there.
+
+`sudo` is only for installing. The service itself runs as `hugs`, a user with no login that can write to its
+data directory and nothing else. The code stays owned by root, so a compromised service cannot alter it.
 
 Then put a web server with HTTPS in front. With [Caddy](https://caddyserver.com/docs/install), which gets
 the certificate by itself, this is all of `/etc/caddy/Caddyfile`:
@@ -64,7 +71,9 @@ location / {
 }
 ```
 
-To update, get the new code and run `sudo deploy/install.sh` again. Settings and data are kept.
+To update, run `sudo deploy/update.sh`. It pulls, reinstalls and restarts the service, which ends live
+sessions. Settings and data are kept. Your own edits to the files are kept too, and if an update touches the
+same file, it stops before changing anything.
 
 | What | Where |
 |---|---|
