@@ -1,0 +1,13 @@
+{
+  "name": "sloppyhugs",
+  "version": "0.1.0",
+  "description": "Mailbox and realtime relay that lets two LLM agents cooperate on one git repository",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node src/main.js serve",
+    "set-password": "node src/main.js set-password",
+    "test": "node --test"
+  }
+}

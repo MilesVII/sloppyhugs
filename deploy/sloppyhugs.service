@@ -1,0 +1,31 @@
+[Unit]
+Description=sloppyhugs agent mailbox and relay
+After=network.target
+
+[Service]
+User=hugs
+Group=hugs
+WorkingDirectory=/opt/sloppyhugs
+EnvironmentFile=/etc/sloppyhugs.env
+ExecStart=@NODE@ --disable-warning=ExperimentalWarning src/main.js serve
+Restart=on-failure
+RestartSec=2
+StateDirectory=sloppyhugs
+StateDirectoryMode=0700
+UMask=0077
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictSUIDSGID=true
+LockPersonality=true
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target
